@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Puroscorp — Accesorios para fumadores de puros</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        carbon: '#121316',
+                        mahogany: '#1c1917',
+                        mahoganyLight: '#29221f',
+                        brass: {
+                            300: '#dfc287',
+                            400: '#c9a25e',
+                            500: '#b38b43',
+                            600: '#8f6c2e',
+                        },
+                        cream: '#f4efe6',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <!-- Font Awesome para iconos auxiliares -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            background-color: #121316;
+            color: #f4efe6;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+        .font-serif-luxury { font-family: 'Playfair Display', Georgia, serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        /* Animaciones suaves */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideInLeft { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+        @keyframes slideInRight { from { transform: translateX(100%); } to { transform: translateX(0); } }
+        @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .anim-fade { animation: fadeIn 0.25s ease-out forwards; }
+        .anim-left { animation: slideInLeft 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .anim-right { animation: slideInRight 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .anim-up { animation: slideUp 0.35s ease-out forwards; }
+        .btn-paypal {
+            background: linear-gradient(180deg, #ffc439 0%, #f5b31a 100%);
+            color: #003087;
+        }
+        .btn-paypal:active { transform: scale(0.98); filter: brightness(0.95); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-brass-400 selection:text-carbon">
+
+    <!-- ===================================================== -->
+    <!-- 1. MODAL DE VERIFICACIÓN DE EDAD (+18) OBLIGATORIO    -->
+    <!-- ===================================================== -->
+    <div id="age-gate-modal" class="fixed inset-0 z-[100] bg-carbon/98 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="w-full max-w-md bg-mahogany border border-brass-400/40 rounded-3xl p-7 sm:p-9 text-center shadow-2xl anim-up">
+            <!-- Logo Puroscorp -->
+            <div class="w-24 h-24 mx-auto mb-5 rounded-2xl bg-carbon border border-brass-400/50 overflow-hidden flex items-center justify-center shadow-lg">
+                <img src="37891.jpg" alt="Logo Puroscorp" class="puroscorp-logo-img w-full h-full object-cover"
+                     onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                <svg class="puroscorp-logo-svg hidden w-16 h-16" viewBox="0 0 64 64" fill="none">
+                    <defs>
+                        <linearGradient id="goldGradAge" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#dfc287"/><stop offset="50%" stop-color="#c9a25e"/><stop offset="100%" stop-color="#8f6c2e"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M26 14 H39 C48 14 53 20 53 28 C53 36 48 41 39 41 H30" stroke="url(#goldGradAge)" stroke-width="5.5" stroke-linecap="round"/>
+                    <path d="M22 14 V38 C22 48 30 53 39 51 C44 50 47 47 49 44" stroke="#5E2C1B" stroke-width="7.5" stroke-linecap="round"/>
+                    <path d="M22 14 V38 C22 48 30 53 39 51 C44 50 47 47 49 44" stroke="url(#goldGradAge)" stroke-width="1.6" stroke-linecap="round"/>
+                    <rect x="17.5" y="23" width="9" height="5" rx="1.5" fill="url(#goldGradAge)"/>
+                </svg>
+            </div>
+
+            <div class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-brass-400/60 text-brass-300 font-bold text-sm mb-3">
+                +18
+            </div>
+
+            <h1 class="font-serif-luxury text-2xl sm:text-3xl font-bold text-brass-300 tracking-wide mb-2">Puroscorp</h1>
+            <p class="text-xs uppercase tracking-[0.2em] text-cream/60 mb-5">Accesorios para fumadores de puros</p>
+
+            <div id="age-gate-content">
+                <p class="text-sm text-cream/85 leading-relaxed mb-7">
+                    Este sitio web contiene accesorios para fumadores destinados únicamente a <strong class="text-brass-300">mayores de 18 años</strong>.
+                </p>
+                <div class="flex flex-col gap-3">
+                    <button onclick="confirmAge(true)" class="w-full py-3.5 px-5 rounded-2xl bg-brass-400 hover:bg-brass-300 active:scale-[0.98] text-carbon font-bold text-sm sm:text-base shadow-lg transition">
+                        Soy mayor de 18 años — Entrar
+                    </button>
+                    <button onclick="confirmAge(false)" class="w-full py-3 px-5 rounded-2xl bg-carbon hover:bg-mahoganyLight border border-brass-400/30 text-cream/75 text-sm font-medium transition">
+                        Salir
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mensaje si pulsa Salir -->
+            <div id="age-denied-content" class="hidden">
+                <div class="p-4 rounded-2xl bg-carbon border border-rose-500/30 text-rose-200 text-sm mb-5">
+                    <i class="fa-solid fa-ban text-xl mb-2 block text-rose-400"></i>
+                    <strong>Acceso denegado.</strong><br>
+                    Debes ser mayor de 18 años para acceder a Puroscorp.
+                </div>
+                <button onclick="resetAgeGate()" class="text-xs text-brass-300 underline hover:text-brass-400">
+                    Volver atrás
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notificación Toast -->
+    <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[110] hidden px-5 py-3 rounded-2xl shadow-2xl text-sm font-semibold flex items-center gap-2 transition-all">
+        <i id="toast-icon" class="fa-solid fa-circle-check"></i>
+        <span id="toast-msg">Guardado</span>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- 2. CABECERA FIJA (ÍNDICE IZQ | LOGO CENTRO | CESTA)   -->
+    <!-- ===================================================== -->
+    <header class="sticky top-0 z-40 bg-carbon/95 backdrop-blur-md border-b border-brass-400/25 shadow-lg">
+        <div class="max-w-6xl mx-auto px-3 sm:px-5 h-16 sm:h-20 flex items-center justify-between gap-2">
+            <!-- Izquierda: Botón Índice -->
+            <button onclick="openDrawer()" aria-label="Abrir índice" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-mahogany hover:bg-mahoganyLight border border-brass-400/30 text-brass-300 text-sm font-medium transition active:scale-95">
+                <i class="fa-solid fa-bars text-base"></i>
+                <span class="hidden sm:inline">Índice</span>
+                <span class="sm:hidden text-xs">Índice</span>
+            </button>
+
+            <!-- Centro: Logo y Nombre Puroscorp -->
+            <button onclick="navigate('inicio')" class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-mahogany border border-brass-400/50 overflow-hidden shrink-0 flex items-center justify-center">
+                    <img src="37891.jpg" alt="Puroscorp" class="puroscorp-logo-img w-full h-full object-cover"
+                         onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                    <svg class="puroscorp-logo-svg hidden w-7 h-7" viewBox="0 0 64 64" fill="none">
+                        <path d="M26 14 H39 C48 14 53 20 53 28 C53 36 48 41 39 41 H30" stroke="#c9a25e" stroke-width="5.5" stroke-linecap="round"/>
+                        <path d="M22 14 V38 C22 48 30 53 39 51 C44 50 47 47 49 44" stroke="#5E2C1B" stroke-width="7.5" stroke-linecap="round"/>
+                        <path d="M22 14 V38 C22 48 30 53 39 51 C44 50 47 47 49 44" stroke="#c9a25e" stroke-width="1.6" stroke-linecap="round"/>
+                        <rect x="17.5" y="23" width="9" height="5" rx="1.5" fill="#c9a25e"/>
+                    </svg>
+                </div>
+                <span class="font-serif-luxury text-lg sm:text-2xl font-bold text-brass-300 tracking-wide truncate">Puroscorp</span>
+            </button>
+
+            <!-- Derecha: Cesta con contador -->
+            <button onclick="openCart()" aria-label="Abrir cesta" class="relative flex items-center gap-2 px-3 py-2 rounded-xl bg-brass-400 hover:bg-brass-300 text-carbon font-bold text-sm shadow transition active:scale-95">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="hidden sm:inline">Cesta</span>
+                <span id="cart-badge" class="bg-carbon text-brass-300 text-xs font-bold min-w-[20px] h-5 px-1.5 rounded-full flex items-center justify-center">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===================================================== -->
+    <!-- 3. PANEL LATERAL (DRAWER) — ÍNDICE DE NAVEGACIÓN      -->
+    <!-- ===================================================== -->
+    <div id="nav-drawer-overlay" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm" onclick="closeDrawer()">
+        <aside id="nav-drawer" onclick="event.stopPropagation()" class="w-80 max-w-[85vw] h-full bg-mahogany border-r border-brass-400/30 flex flex-col shadow-2xl anim-left">
+            <div class="p-5 border-b border-brass-400/20 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-carbon border border-brass-400/40 overflow-hidden flex items-center justify-center">
+                        <img src="37891.jpg" alt="Puroscorp" class="puroscorp-logo-img w-full h-full object-cover"
+                             onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                        <svg class="puroscorp-logo-svg hidden w-7 h-7" viewBox="0 0 64 64" fill="none">
+                            <path d="M26 14 H39 C48 14 53 20 53 28 C53 36 48 41 39 41 H30" stroke="#c9a25e" stroke-width="5.5" stroke-linecap="round"/>
+                            <path d="M22 14 V38 C22 48 30 53 39 51 C44 50 47 47 49 44" stroke="#5E2C1B" stroke-width="7.5" stroke-linecap="round"/>
+                            <path d="M22 14 V38 C22 48 30 53 39 51 C44 50 47 47 49 44" stroke="#c9a25e" stroke-width="1.6" stroke-linecap="round"/>
+                            <rect x="17.5" y="23" width="9" height="5" rx="1.5" fill="#c9a25e"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="font-serif-luxury text-lg font-bold text-brass-300">Puroscorp</p>
+                        <p class="text-[10px] uppercase tracking-widest text-cream/55">Índice</p>
+                    </div>
+                </div>
+                <button onclick="closeDrawer()" class="w-9 h-9 rounded-full bg-carbon hover:bg-mahoganyLight text-cream/80 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <nav class="flex-1 overflow-y-auto p-4 space-y-2">
+                <!-- Opción: Inicio -->
+                <button onclick="navigate('inicio')" class="w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-left text-cream hover:bg-mahoganyLight border border-transparent hover:border-brass-400/25 font-medium transition">
+                    <i class="fa-solid fa-house w-5 text-brass-400"></i>
+                    <span>Inicio</span>
+                </button>
+
+                <!-- Opción: Catálogo (con desplegable / acordeón) -->
+                <div class="rounded-2xl bg-carbon/50 border border-brass-400/20 overflow-hidden">
+                    <button onclick="toggleCatalogAccordion()" class="w-full flex items-center justify-between px-4 py-3.5 text-left text-cream hover:bg-mahoganyLight font-medium transition">
+                        <span class="flex items-center gap-3">
+                            <i class="fa-solid fa-gem w-5 text-brass-400"></i>
+                            <span>Catálogo</span>
+                        </span>
+                        <i id="catalog-chevron" class="fa-solid fa-chevron-down text-xs text-brass-300 transition-transform duration-200"></i>
+                    </button>
+                    <div id="catalog-submenu" class="hidden px-3 pb-3 pt-1 space-y-1 border-t border-brass-400/15">
+                        <!-- Se rellena dinámicamente con JS -->
+                    </div>
+                </div>
+
+                <!-- Opción: Contacto -->
+                <button onclick="navigate('contacto')" class="w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-left text-cream hover:bg-mahoganyLight border border-transparent hover:border-brass-400/25 font-medium transition">
+                    <i class="fa-solid fa-envelope w-5 text-brass-400"></i>
+                    <span>Contacto</span>
+                </button>
+
+                <div class="pt-4 mt-4 border-t border-brass-400/20">
+                    <!-- Opción: Editar Tienda -->
+                    <button onclick="closeDrawer(); openAdminAuth();" class="w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-left text-brass-300 bg-brass-400/10 hover:bg-brass-400/20 border border-brass-400/30 font-semibold transition">
+                        <i class="fa-solid fa-lock w-5"></i>
+                        <span>Editar Tienda</span>
+                    </button>
+                </div>
+            </nav>
+
+            <div class="p-4 border-t border-brass-400/20 text-center text-[11px] text-cream/45">
+                Puroscorp · Solo mayores de 18 años
+            </div>
+        </aside>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- 4. CONTENIDO PRINCIPAL (VISTAS: INICIO, CATÁLOGO, CONTACTO) -->
+    <!-- ===================================================== -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-10">
+
+        <!-- VISTA: INICIO -->
+        <section id="view-inicio" class="space-y-12 anim-fade">
+            <!-- Banner Principal -->
+            <div class="relative overflow-hidden rounded-3xl bg-mahogany border border-brass-400/30 p-7 sm:p-12 text-center shadow-2xl">
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(201,162,94,0.16),_transparent_65%)] pointer-events-none"></div>
+                <div class="relative z-10 max-w-2xl mx-auto">
+                    <p class="text-xs uppercase tracking-[0.28em] text-brass-300 font-semibold mb-3">Colección Exclusiva</p>
+                    <h2 class="font-serif-luxury text-3xl sm:text-5xl font-bold text-cream leading-tight mb-4">
+                        Puroscorp — Accesorios para fumadores
+                    </h2>
+                    <p class="text-sm sm:text-base text-cream/75 leading-relaxed mb-7">
+                        Diseño clásico, materiales nobles y máxima precisión para quienes disfrutan del ritual del buen puro. Humidores, cortapuros, encendedores, ceniceros y pureras seleccionadas al detalle.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                        <button onclick="openCatalogCategory('Todos')" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-brass-400 hover:bg-brass-300 text-carbon font-bold text-sm shadow-lg transition active:scale-95">
+                            Ver catálogo completo
+                        </button>
+                        <button onclick="navigate('contacto')" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-carbon hover:bg-mahoganyLight border border-brass-400/35 text-brass-300 font-semibold text-sm transition">
+                            Contactar / Redes
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categorías rápidas -->
+            <div>
+                <h3 class="font-serif-luxury text-xl sm:text-2xl font-bold text-brass-300 mb-4 text-center sm:text-left">Explora por categoría</h3>
+                <div id="home-categories-grid" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-2">
+                    <!-- JS -->
+                </div>
+            </div>
+
+            <!-- Productos Destacados -->
+            <div>
+                <div class="flex items-center justify-between mb-5">
+                    <h3 class="font-serif-luxury text-xl sm:text-2xl font-bold text-brass-300">Accesorios destacados</h3>
+                    <button onclick="openCatalogCategory('Todos')" class="text-xs sm:text-sm text-brass-300 hover:underline font-medium">
+                        Ver todos <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+                <div id="home-featured-grid" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5">
+                    <!-- JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- VISTA: CATÁLOGO -->
+        <section id="view-catalogo" class="hidden space-y-6 anim-fade">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-brass-400/20 pb-4">
+                <div>
+                    <p class="text-xs uppercase tracking-widest text-brass-400 font-semibold">Catálogo Puroscorp</p>
+                    <h2 id="catalog-title" class="font-serif-luxury text-2xl sm:text-3xl font-bold text-cream mt-1">Todos los accesorios</h2>
+                </div>
+                <div class="relative w-full sm:w-72">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-brass-400/70 text-sm"></i>
+                    <input type="text" id="catalog-search" oninput="renderCatalog()" placeholder="Buscar accesorio..."
+                        class="w-full bg-mahogany border border-brass-400/25 rounded-xl pl-10 pr-4 py-2.5 text-sm text-cream placeholder:text-cream/40 focus:outline-none focus:border-brass-400">
+                </div>
+            </div>
+
+            <!-- Filtros horizontales -->
+            <div id="catalog-pills" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+                <!-- JS -->
+            </div>
+
+            <!-- Cuadrícula de productos -->
+            <div id="catalog-grid" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5">
+                <!-- JS -->
+            </div>
+
+            <div id="catalog-empty" class="hidden text-center py-16 bg-mahogany rounded-3xl border border-brass-400/20">
+                <i class="fa-solid fa-box-open text-3xl text-brass-400 mb-3"></i>
+                <p class="font-serif-luxury text-lg text-cream">No hay artículos en esta categoría</p>
+                <p class="text-xs text-cream/60 mt-1">Prueba otro filtro o añade productos desde Editar Tienda.</p>
+            </div>
+        </section>
+
+        <!-- VISTA: CONTACTO -->
+        <section id="view-contacto" class="hidden anim-fade">
+            <div class="max-w-3xl mx-auto space-y-8">
+                <div class="text-center">
+                    <p class="text-xs uppercase tracking-[0.25em] text-brass-400 font-semibold mb-2">Contacto</p>
+                    <h2 class="font-serif-luxury text-3xl sm:text-4xl font-bold text-cream mb-3">Conecta con Puroscorp</h2>
+                    <p class="text-sm text-cream/70">Síguenos en nuestras redes sociales oficiales o escríbenos para cualquier consulta sobre pedidos y accesorios.</p>
+                </div>
+
+                <!-- Tarjetas de Redes Sociales: Instagram & TikTok -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Instagram -->
+                    <a id="contact-ig-link" href="https://instagram.com/puroscorp" target="_blank" rel="noopener noreferrer"
+                       class="group bg-mahogany hover:bg-mahoganyLight border border-brass-400/30 rounded-3xl p-6 flex items-center gap-4 shadow-lg transition">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 flex items-center justify-center shrink-0 shadow-md">
+                            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-xs uppercase tracking-widest text-brass-400 font-semibold">Instagram</p>
+                            <p class="text-lg font-bold text-cream group-hover:text-brass-300 transition truncate">@puroscorp</p>
+                            <p class="text-xs text-cream/60">Novedades y catálogo visual</p>
+                        </div>
+                    </a>
+
+                    <!-- TikTok -->
+                    <a id="contact-tt-link" href="https://tiktok.com/@puroscorp" target="_blank" rel="noopener noreferrer"
+                       class="group bg-mahogany hover:bg-mahoganyLight border border-brass-400/30 rounded-3xl p-6 flex items-center gap-4 shadow-lg transition">
+                        <div class="w-14 h-14 rounded-2xl bg-carbon border border-brass-400/40 flex items-center justify-center shrink-0 shadow-md">
+                            <svg class="w-8 h-8 text-cream" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                            </svg>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-xs uppercase tracking-widest text-brass-400 font-semibold">TikTok</p>
+                            <p class="text-lg font-bold text-cream group-hover:text-brass-300 transition truncate">@puroscorp</p>
+                            <p class="text-xs text-cream/60">Vídeos y demostraciones</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Datos de contacto directo editables -->
+                <div class="bg-mahogany border border-brass-400/25 rounded-3xl p-6 space-y-4">
+                    <h3 class="font-serif-luxury text-xl font-bold text-brass-300">Atención directa</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                        <div class="p-4 rounded-2xl bg-carbon border border-brass-400/20 flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-brass-400 text-lg"></i>
+                            <div class="min-w-0">
+                                <p class="text-[11px] uppercase text-cream/50">Correo</p>
+                                <p id="contact-email-display" class="text-cream font-medium truncate">contacto@puroscorp.com</p>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-carbon border border-brass-400/20 flex items-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-emerald-400 text-xl"></i>
+                            <div class="min-w-0">
+                                <p class="text-[11px] uppercase text-cream/50">WhatsApp</p>
+                                <p id="contact-wa-display" class="text-cream font-medium truncate">No configurado</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================== -->
+    <!-- 5. PIE DE PÁGINA                                      -->
+    <!-- ===================================================== -->
+    <footer class="mt-14 border-t border-brass-400/20 bg-mahogany/60">
+        <div class="max-w-6xl mx-auto px-4 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream/60">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-carbon border border-brass-400/40 overflow-hidden shrink-0 flex items-center justify-center">
+                    <img src="37891.jpg" alt="Puroscorp" class="puroscorp-logo-img w-full h-full object-cover"
+                         onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                    <svg class="puroscorp-logo-svg hidden w-6 h-6" viewBox="0 0 64 64" fill="none">
+                        <path d="M26 14 H39 C48 14 53 20 53 28 C53 36 48 41 39 41 H30" stroke="#c9a25e" stroke-width="5.5" stroke-linecap="round"/>
+                        <path d="M22 14 V38 C22 48 30 53 39 51 C44 50 47 47 49 44" stroke="#5E2C1B" stroke-width="7.5" stroke-linecap="round"/>
+                        <path d="M22 14 V38 C22 48 30 53 39 51 C44 50 47 47 49 44" stroke="#c9a25e" stroke-width="1.6" stroke-linecap="round"/>
+                        <rect x="17.5" y="23" width="9" height="5" rx="1.5" fill="#c9a25e"/>
+                    </svg>
+                </div>
+                <div>
+                    <p class="text-cream/85 font-medium">© 2026 Puroscorp · Accesorios para fumadores de puros</p>
+                    <p class="text-[11px] text-brass-400/80">Venta exclusiva a mayores de 18 años · Pagos seguros con PayPal</p>
+                </div>
+            </div>
+            <button onclick="openAdminAuth()" class="px-4 py-2 rounded-xl bg-carbon border border-brass-400/30 text-brass-300 hover:bg-mahoganyLight font-medium transition">
+                <i class="fa-solid fa-lock mr-1.5"></i> Editar Tienda
+            </button>
+        </div>
+    </footer>
+
+    <!-- ===================================================== -->
+    <!-- 6. CESTA DE COMPRA LATERAL + PAYPAL                   -->
+    <!-- ===================================================== -->
+    <div id="cart-overlay" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm" onclick="closeCart()">
+        <aside onclick="event.stopPropagation()" class="ml-auto w-full max-w-md h-full bg-mahogany border-l border-brass-400/30 flex flex-col shadow-2xl anim-right">
+            <div class="p-5 border-b border-brass-400/20 flex items-center justify-between">
+                <h2 class="font-serif-luxury text-xl font-bold text-brass-300 flex items-center gap-2">
+                    <i class="fa-solid fa-bag-shopping"></i> Tu Cesta
+                </h2>
+                <button onclick="closeCart()" class="w-9 h-9 rounded-full bg-carbon hover:bg-mahoganyLight text-cream/80 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+            <div class="p-5 bg-carbon border-t border-brass-400/25 space-y-3">
+                <div class="space-y-1.5 text-sm">
+                    <div class="flex justify-between text-cream/70"><span>Subtotal</span><span id="cart-subtotal">0,00 €</span></div>
+                    <div class="flex justify-between text-cream/70"><span>Envío</span><span id="cart-shipping">Gratis</span></div>
+                    <div class="flex justify-between text-base font-bold text-brass-300 pt-2 border-t border-brass-400/15">
+                        <span>Total</span><span id="cart-total">0,00 €</span>
+                    </div>
+                </div>
+                <button onclick="payWithPayPal()" class="btn-paypal w-full py-3.5 rounded-2xl font-bold text-base shadow-md flex items-center justify-center gap-2 transition">
+                    <i class="fa-brands fa-paypal text-xl"></i> Pagar con PayPal
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- 7. MODAL PIN ADMINISTRADOR                            -->
+    <!-- ===================================================== -->
+    <div id="pin-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-xs bg-mahogany border border-brass-400/40 rounded-3xl p-6 text-center shadow-2xl anim-up">
+            <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-carbon border border-brass-400/30 text-brass-300 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            <h3 class="font-serif-luxury text-xl font-bold text-cream">Editar Tienda</h3>
+            <p class="text-xs text-cream/60 mt-1 mb-4">Introduce tu PIN (por defecto: <strong class="text-brass-300">1234</strong>)</p>
+            <input type="password" id="pin-input" inputmode="numeric" maxlength="6" placeholder="••••"
+                class="w-full text-center text-2xl tracking-[0.5em] font-bold bg-carbon border border-brass-400/35 text-brass-300 rounded-2xl py-3 mb-4 focus:outline-none focus:ring-2 focus:ring-brass-400">
+            <div class="flex gap-2">
+                <button onclick="closeModal('pin-modal')" class="flex-1 py-2.5 rounded-xl bg-carbon text-cream/80 text-sm font-medium">Cancelar</button>
+                <button onclick="verifyAdminPin()" class="flex-1 py-2.5 rounded-xl bg-brass-400 text-carbon text-sm font-bold">Entrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- 8. PANEL DE ADMINISTRACIÓN MÓVIL (EDITAR TIENDA)      -->
+    <!-- ===================================================== -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="w-full sm:max-w-2xl h-[92vh] sm:h-[85vh] bg-mahogany border border-brass-400/35 rounded-t-3xl sm:rounded-3xl flex flex-col shadow-2xl overflow-hidden anim-up">
+            <!-- Cabecera Admin -->
+            <div class="px-5 py-4 bg-carbon border-b border-brass-400/20 flex items-center justify-between">
+                <div>
+                    <h2 class="font-serif-luxury text-lg font-bold text-brass-300">Panel Editar Tienda</h2>
+                    <p class="text-[11px] text-cream/55">Los cambios se guardan automáticamente en tu dispositivo</p>
+                </div>
+                <button onclick="closeModal('admin-modal')" class="w-9 h-9 rounded-full bg-mahogany hover:bg-mahoganyLight text-cream/80 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Pestañas -->
+            <div class="flex border-b border-brass-400/20 bg-carbon/60 px-2 pt-2 gap-1">
+                <button onclick="switchAdminTab('products')" id="tab-btn-products" class="flex-1 py-2.5 text-xs sm:text-sm font-bold rounded-t-xl border-b-2 border-brass-400 text-brass-300 bg-mahogany">Productos</button>
+                <button onclick="switchAdminTab('categories')" id="tab-btn-categories" class="flex-1 py-2.5 text-xs sm:text-sm font-medium rounded-t-xl border-b-2 border-transparent text-cream/65 hover:text-cream">Categorías</button>
+                <button onclick="switchAdminTab('settings')" id="tab-btn-settings" class="flex-1 py-2.5 text-xs sm:text-sm font-medium rounded-t-xl border-b-2 border-transparent text-cream/65 hover:text-cream">Ajustes</button>
+            </div>
+
+            <!-- Contenido de Pestañas -->
+            <div class="flex-1 overflow-y-auto p-5 space-y-5">
+                <!-- PESTAÑA 1: PRODUCTOS -->
+                <div id="admin-tab-products" class="space-y-4">
+                    <button onclick="openProductForm()" class="w-full py-3 rounded-2xl bg-brass-400 hover:bg-brass-300 text-carbon font-bold text-sm flex items-center justify-center gap-2 shadow">
+                        <i class="fa-solid fa-plus"></i> Añadir nuevo producto
+                    </button>
+
+                    <!-- Formulario Añadir/Editar Producto -->
+                    <form id="product-form" onsubmit="saveProduct(event)" class="hidden bg-carbon border border-brass-400/30 rounded-2xl p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h4 id="prod-form-title" class="font-bold text-sm text-brass-300">Nuevo producto</h4>
+                            <button type="button" onclick="cancelProductForm()" class="text-xs text-cream/60 hover:text-cream">Cancelar</button>
+                        </div>
+                        <input type="hidden" id="prod-id">
+                        <div class="flex items-center gap-3">
+                            <img id="prod-preview" src="" alt="Vista previa" class="w-16 h-16 rounded-xl object-cover bg-mahogany border border-brass-400/30">
+                            <label class="flex-1 cursor-pointer py-2.5 px-3 rounded-xl bg-brass-400/15 border border-brass-400/40 text-brass-300 text-xs font-bold text-center">
+                                <i class="fa-solid fa-camera mr-1"></i> Subir foto desde el móvil
+                                <input type="file" id="prod-photo-file" accept="image/*" class="hidden" onchange="handleProductPhoto(event)">
+                            </label>
+                        </div>
+                        <input type="text" id="prod-name" required placeholder="Nombre del producto" class="w-full bg-mahogany border border-brass-400/25 rounded-xl px-3 py-2 text-sm text-cream">
+                        <div class="grid grid-cols-2 gap-2">
+                            <input type="number" id="prod-price" step="0.01" min="0" required placeholder="Precio (€)" class="w-full bg-mahogany border border-brass-400/25 rounded-xl px-3 py-2 text-sm text-cream">
+                            <select id="prod-category" required class="w-full bg-mahogany border border-brass-400/25 rounded-xl px-3 py-2 text-sm text-cream"></select>
+                        </div>
+                        <textarea id="prod-desc" rows="2" placeholder="Descripción breve..." class="w-full bg-mahogany border border-brass-400/25 rounded-xl px-3 py-2 text-sm text-cream"></textarea>
+                        <button type="submit" class="w-full py-2.5 rounded-xl bg-brass-400 text-carbon font-bold text-sm">Guardar producto</button>
+                    </form>
+
+                    <div id="admin-products-list" class="space-y-2.5"></div>
+                </div>
+
+                <!-- PESTAÑA 2: CATEGORÍAS / ÍNDICE -->
+                <div id="admin-tab-categories" class="hidden space-y-4">
+                    <div class="flex gap-2">
+                        <input type="text" id="new-cat-name" placeholder="Nueva categoría..." class="flex-1 bg-carbon border border-brass-400/25 rounded-xl px-3.5 py-2.5 text-sm text-cream">
+                        <button onclick="addCategory()" class="px-4 py-2.5 rounded-xl bg-brass-400 text-carbon font-bold text-sm">Añadir</button>
+                    </div>
+                    <div id="admin-categories-list" class="space-y-2"></div>
+                </div>
+
+                <!-- PESTAÑA 3: AJUSTES -->
+                <div id="admin-tab-settings" class="hidden space-y-4">
+                    <form onsubmit="saveSettings(event)" class="space-y-4">
+                        <!-- Logo -->
+                        <div class="p-4 rounded-2xl bg-carbon border border-brass-400/25 flex items-center gap-4">
+                            <img id="set-logo-preview" src="37891.jpg" alt="Logo" class="w-16 h-16 rounded-xl object-cover bg-mahogany border border-brass-400/40" onerror="this.src='https://placehold.co/100x100/1c1917/c9a25e?text=PC'">
+                            <div class="flex-1 space-y-2">
+                                <label class="block w-full cursor-pointer py-2 px-3 rounded-xl bg-brass-400/15 border border-brass-400/40 text-brass-300 text-xs font-bold text-center">
+                                    <i class="fa-solid fa-image mr-1"></i> Subir nuevo logo
+                                    <input type="file" accept="image/*" class="hidden" onchange="handleLogoUpload(event)">
+                                </label>
+                                <button type="button" onclick="restoreDefaultLogo()" class="w-full text-[11px] text-cream/60 hover:text-brass-300">Restaurar logo oficial (37891.jpg)</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-brass-300 uppercase mb-1">PayPal (usuario PayPal.me o correo)</label>
+                            <input type="text" id="set-paypal" placeholder="Ej: puroscorp o ventas@puroscorp.com" class="w-full bg-carbon border border-brass-400/25 rounded-xl px-3.5 py-2.5 text-sm text-cream">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-brass-300 uppercase mb-1">Enlace Instagram</label>
+                                <input type="url" id="set-ig" class="w-full bg-carbon border border-brass-400/25 rounded-xl px-3.5 py-2.5 text-sm text-cream">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-brass-300 uppercase mb-1">Enlace TikTok</label>
+                                <input type="url" id="set-tt" class="w-full bg-carbon border border-brass-400/25 rounded-xl px-3.5 py-2.5 text-sm text-cream">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-brass-300 uppercase mb-1">Correo de contacto</label>
+                                <input type="email" id="set-email" class="w-full bg-carbon border border-brass-400/25 rounded-xl px-3.5 py-2.5 text-sm text-cream">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-brass-300 uppercase mb-1">WhatsApp</label>
+                                <input type="text" id="set-wa" placeholder="+34 600 000 000" class="w-full bg-carbon border border-brass-400/25 rounded-xl px-3.5 py-2.5 text-sm text-cream">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-brass-300 uppercase mb-1">PIN de administrador</label>
+                            <input type="text" id="set-pin" inputmode="numeric" maxlength="6" required class="w-full bg-carbon border border-brass-400/25 rounded-xl px-3.5 py-2.5 text-sm text-cream">
+                        </div>
+
+                        <button type="submit" class="w-full py-3 rounded-xl bg-brass-400 hover:bg-brass-300 text-carbon font-bold text-sm">Guardar ajustes</button>
+                    </form>
+
+                    <!-- Copia de seguridad -->
+                    <div class="pt-4 border-t border-brass-400/20">
+                        <p class="text-xs font-bold text-brass-300 uppercase mb-2">Copia de seguridad (JSON)</p>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="exportBackup()" class="py-2.5 rounded-xl bg-carbon border border-brass-400/25 text-cream text-xs font-bold">
+                                <i class="fa-solid fa-download text-brass-400 mr-1"></i> Exportar
+                            </button>
+                            <label class="cursor-pointer py-2.5 rounded-xl bg-carbon border border-brass-400/25 text-cream text-xs font-bold text-center">
+                                <i class="fa-solid fa-upload text-brass-400 mr-1"></i> Importar
+                                <input type="file" accept=".json" class="hidden" onchange="importBackup(event)">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =====================================================
+        // ILUSTRACIONES SVG DE EJEMPLO (Reemplazables desde móvil)
+        // =====================================================
+        function makeSvg(inner) {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+                <rect width="300" height="300" fill="#1c1917"/>
+                <rect x="14" y="14" width="272" height="272" rx="18" fill="none" stroke="#c9a25e" stroke-opacity="0.22" stroke-width="2"/>
+                ${inner}
+            </svg>`;
+            return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        }
+
+        const SAMPLE_IMAGES = {
+            humidor: makeSvg(`
+                <rect x="60" y="105" width="180" height="105" rx="8" fill="#4a2617" stroke="#c9a25e" stroke-width="3"/>
+                <rect x="60" y="92" width="180" height="22" rx="5" fill="#351b10" stroke="#c9a25e" stroke-width="2.5"/>
+                <circle cx="150" cy="158" r="22" fill="#121316" stroke="#c9a25e" stroke-width="3"/>
+                <path d="M150 158 L161 147" stroke="#dfc287" stroke-width="2.5" stroke-linecap="round"/>
+            `),
+            cortapuros: makeSvg(`
+                <circle cx="95" cy="112" r="26" fill="none" stroke="#c9a25e" stroke-width="8"/>
+                <circle cx="205" cy="112" r="26" fill="none" stroke="#c9a25e" stroke-width="8"/>
+                <rect x="85" y="132" width="130" height="72" rx="14" fill="#29221f" stroke="#c9a25e" stroke-width="3"/>
+                <circle cx="150" cy="168" r="20" fill="#121316" stroke="#dfc287" stroke-width="2.5"/>
+            `),
+            encendedor: makeSvg(`
+                <rect x="108" y="110" width="84" height="125" rx="14" fill="#29221f" stroke="#c9a25e" stroke-width="3"/>
+                <rect x="118" y="92" width="64" height="18" rx="4" fill="#4a2617" stroke="#c9a25e" stroke-width="2"/>
+                <path d="M150 48 C140 68 140 80 150 86 C160 80 160 68 150 48 Z" fill="#dfc287"/>
+            `),
+            cenicero: makeSvg(`
+                <rect x="58" y="110" width="184" height="100" rx="22" fill="#4a2617" stroke="#c9a25e" stroke-width="3"/>
+                <circle cx="150" cy="160" r="34" fill="#121316" stroke="#c9a25e" stroke-width="2.5"/>
+                <rect x="76" y="152" width="38" height="16" rx="5" fill="#29221f" stroke="#dfc287" stroke-width="1.5"/>
+                <rect x="186" y="152" width="38" height="16" rx="5" fill="#29221f" stroke="#dfc287" stroke-width="1.5"/>
+            `),
+            purera: makeSvg(`
+                <rect x="86" y="75" width="40" height="150" rx="18" fill="#4a2617" stroke="#c9a25e" stroke-width="3"/>
+                <rect x="130" y="70" width="40" height="155" rx="18" fill="#351b10" stroke="#c9a25e" stroke-width="3"/>
+                <rect x="174" y="75" width="40" height="150" rx="18" fill="#4a2617" stroke="#c9a25e" stroke-width="3"/>
+                <rect x="82" y="118" width="136" height="16" rx="4" fill="#121316" stroke="#dfc287" stroke-width="2"/>
+            `)
+        };
+
+        // =====================================================
+        // ESTADO Y DATOS INICIALES
+        // =====================================================
+        const STORAGE_KEY = 'puroscorp_v2_data';
+        const DEFAULT_DATA = {
+            settings: {
+                logo: '37891.jpg',
+                paypal: 'puroscorp',
+                instagram: 'https://instagram.com/puroscorp',
+                tiktok: 'https://tiktok.com/@puroscorp',
+                email: 'contacto@puroscorp.com',
+                whatsapp: '',
+                pin: '1234'
+            },
+            categories: ['Humidores', 'Cortapuros', 'Encendedores', 'Ceniceros', 'Pureras'],
+            products: [
+                { id: 'p1', name: 'Humidor de Cedro Español', price: 129.00, category: 'Humidores', desc: 'Capacidad para 50 puros con higrómetro de precisión.', image: SAMPLE_IMAGES.humidor },
+                { id: 'p2', name: 'Cortapuros Doble Hoja Dorado', price: 34.90, category: 'Cortapuros', desc: 'Acero inoxidable de corte limpio hasta cepo 60.', image: SAMPLE_IMAGES.cortapuros },
+                { id: 'p3', name: 'Encendedor Soplete Jet', price: 29.50, category: 'Encendedores', desc: 'Llama triple jet resistente al viento, recargable.', image: SAMPLE_IMAGES.encendedor },
+                { id: 'p4', name: 'Cenicero de Cristal y Caoba', price: 49.00, category: 'Ceniceros', desc: 'Elegante base de madera caoba y cubeta desmontable.', image: SAMPLE_IMAGES.cenicero },
+                { id: 'p5', name: 'Purera de Cuero para 3 Puros', price: 39.90, category: 'Pureras', desc: 'Estuche rígido en cuero curtido color tabaco.', image: SAMPLE_IMAGES.purera }
+            ]
+        };
+
+        let store = loadStore();
+        let cart = [];
+        let selectedCategory = 'Todos';
+        let tempProdImage = '';
+        let tempLogoImage = '';
+
+        function loadStore() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) return JSON.parse(raw);
+            } catch (e) {}
+            return JSON.parse(JSON.stringify(DEFAULT_DATA));
+        }
+
+        function saveStore() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+            } catch (e) {
+                toast('Almacenamiento lleno. Usa imágenes más ligeras.', true);
+            }
+        }
+
+        function formatPrice(n) { return Number(n).toFixed(2).replace('.', ',') + ' €'; }
+
+        function toast(msg, err = false) {
+            const el = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            el.className = `fixed top-4 left-1/2 -translate-x-1/2 z-[110] px-5 py-3 rounded-2xl shadow-2xl text-sm font-semibold flex items-center gap-2 ${
+                err ? 'bg-rose-900 text-cream border border-rose-500/50' : 'bg-brass-300 text-carbon border border-brass-400'
+            }`;
+            document.getElementById('toast-icon').className = err ? 'fa-solid fa-circle-exclamation' : 'fa-solid fa-circle-check';
+            clearTimeout(window._t);
+            window._t = setTimeout(() => el.classList.add('hidden'), 2500);
+        }
+
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+        // =====================================================
+        // VERIFICACIÓN DE EDAD (+18)
+        // =====================================================
+        function checkAgeGate() {
+            if (sessionStorage.getItem('puroscorp_age_ok') === '1') {
+                document.getElementById('age-gate-modal').classList.add('hidden');
+            }
+        }
+
+        function confirmAge(isAdult) {
+            if (isAdult) {
+                sessionStorage.setItem('puroscorp_age_ok', '1');
+                document.getElementById('age-gate-modal').classList.add('hidden');
+            } else {
+                document.getElementById('age-gate-content').classList.add('hidden');
+                document.getElementById('age-denied-content').classList.remove('hidden');
+            }
+        }
+
+        function resetAgeGate() {
+            document.getElementById('age-denied-content').classList.add('hidden');
+            document.getElementById('age-gate-content').classList.remove('hidden');
+        }
+
+        // =====================================================
+        // NAVEGACIÓN, DRAWER Y ACORDEÓN DE CATÁLOGO
+        // =====================================================
+        function openDrawer() {
+            renderDrawerSubmenu();
+            document.getElementById('nav-drawer-overlay').classList.remove('hidden');
+        }
+
+        function closeDrawer() {
+            document.getElementById('nav-drawer-overlay').classList.add('hidden');
+        }
+
+        function toggleCatalogAccordion() {
+            const sub = document.getElementById('catalog-submenu');
+            const chev = document.getElementById('catalog-chevron');
+            const isHidden = sub.classList.contains('hidden');
+            sub.classList.toggle('hidden', !isHidden);
+            chev.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+
+        function renderDrawerSubmenu() {
+            const sub = document.getElementById('catalog-submenu');
+            const allCats = ['Todos', ...store.categories];
+            sub.innerHTML = allCats.map(cat => {
+                const label = cat === 'Todos' ? 'Todos los accesorios' : cat;
+                const active = selectedCategory === cat;
+                return `<button onclick="openCatalogCategory('${cat.replace(/'/g, "\\'")}')"
+                    class="w-full text-left px-3 py-2 rounded-xl text-sm transition ${active ? 'bg-brass-400 text-carbon font-bold' : 'text-cream/80 hover:bg-mahoganyLight hover:text-brass-300'}">
+                    ${label}
+                </button>`;
+            }).join('');
+        }
+
+        function navigate(view) {
+            closeDrawer();
+            ['inicio', 'catalogo', 'contacto'].forEach(v => {
+                document.getElementById('view-' + v).classList.toggle('hidden', v !== view);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (view === 'catalogo') renderCatalog();
+        }
+
+        function openCatalogCategory(cat) {
+            selectedCategory = cat;
+            document.getElementById('catalog-title').textContent = cat === 'Todos' ? 'Todos los accesorios' : cat;
+            navigate('catalogo');
+        }
+
+        // =====================================================
+        // RENDERIZADO DE LOGO, CONTACTO Y PRODUCTOS
+        // =====================================================
+        function applyBrandData() {
+            const logoSrc = store.settings.logo || '37891.jpg';
+            document.querySelectorAll('.puroscorp-logo-img').forEach(img => {
+                img.classList.remove('hidden');
+                img.src = logoSrc;
+            });
+            document.querySelectorAll('.puroscorp-logo-svg').forEach(svg => svg.classList.add('hidden'));
+
+            document.getElementById('contact-ig-link').href = store.settings.instagram || 'https://instagram.com/puroscorp';
+            document.getElementById('contact-tt-link').href = store.settings.tiktok || 'https://tiktok.com/@puroscorp';
+            document.getElementById('contact-email-display').textContent = store.settings.email || 'contacto@puroscorp.com';
+            document.getElementById('contact-wa-display').textContent = store.settings.whatsapp || 'No configurado';
+        }
+
+        function productCardHtml(p) {
+            return `
+            <article class="bg-mahogany border border-brass-400/20 rounded-2xl overflow-hidden flex flex-col shadow-md hover:border-brass-400/50 transition">
+                <div class="aspect-square bg-carbon overflow-hidden relative">
+                    <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/300x300/1c1917/c9a25e?text=Puroscorp'">
+                    <span class="absolute top-2 left-2 bg-carbon/85 backdrop-blur-sm text-brass-300 text-[10px] font-semibold px-2 py-0.5 rounded-full border border-brass-400/30">${p.category}</span>
+                </div>
+                <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between gap-2">
+                    <div>
+                        <h4 class="font-serif-luxury text-sm sm:text-base font-bold text-cream leading-snug line-clamp-2">${p.name}</h4>
+                        <p class="text-[11px] text-cream/60 mt-1 line-clamp-2">${p.desc || ''}</p>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 pt-2 border-t border-brass-400/15">
+                        <span class="text-sm sm:text-base font-bold text-brass-300">${formatPrice(p.price)}</span>
+                        <button onclick="addToCart('${p.id}')" class="px-3 py-1.5 rounded-xl bg-brass-400 hover:bg-brass-300 active:scale-95 text-carbon text-xs font-bold transition">
+                            <i class="fa-solid fa-plus mr-1"></i>Añadir
+                        </button>
+                    </div>
+                </div>
+            </article>`;
+        }
+
+        function renderHome() {
+            const catGrid = document.getElementById('home-categories-grid');
+            catGrid.innerHTML = store.categories.map(c => `
+                <button onclick="openCatalogCategory('${c.replace(/'/g, "\\'")}')" class="shrink-0 px-4 py-2.5 rounded-2xl bg-mahogany hover:bg-brass-400 hover:text-carbon border border-brass-400/30 text-cream text-xs sm:text-sm font-medium transition">
+                    ${c}
+                </button>`).join('');
+
+            document.getElementById('home-featured-grid').innerHTML = store.products.slice(0, 4).map(productCardHtml).join('');
+        }
+
+        function renderCatalog() {
+            const pills = document.getElementById('catalog-pills');
+            pills.innerHTML = ['Todos', ...store.categories].map(c => {
+                const active = selectedCategory === c;
+                return `<button onclick="openCatalogCategory('${c.replace(/'/g, "\\'")}')" class="shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition ${
+                    active ? 'bg-brass-400 text-carbon' : 'bg-mahogany text-cream/80 border border-brass-400/25 hover:border-brass-400'
+                }">${c === 'Todos' ? 'Todos' : c}</button>`;
+            }).join('');
+
+            const q = (document.getElementById('catalog-search').value || '').toLowerCase().trim();
+            const list = store.products.filter(p => {
+                const matchCat = selectedCategory === 'Todos' || p.category === selectedCategory;
+                const matchQ = !q || p.name.toLowerCase().includes(q) || (p.desc || '').toLowerCase().includes(q);
+                return matchCat && matchQ;
+            });
+
+            document.getElementById('catalog-grid').innerHTML = list.map(productCardHtml).join('');
+            document.getElementById('catalog-empty').classList.toggle('hidden', list.length > 0);
+        }
+
+        // =====================================================
+        // CESTA DE COMPRA Y PAGO CON PAYPAL
+        // =====================================================
+        function addToCart(id) {
+            const prod = store.products.find(p => p.id === id);
+            if (!prod) return;
+            const existing = cart.find(c => c.id === id);
+            if (existing) existing.qty++;
+            else cart.push({ id: prod.id, name: prod.name, price: prod.price, image: prod.image, qty: 1 });
+            updateCartUI();
+            toast(`Añadido: ${prod.name}`);
+        }
+
+        function changeQty(id, delta) {
+            const item = cart.find(c => c.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const count = cart.reduce((s, i) => s + i.qty, 0);
+            document.getElementById('cart-badge').textContent = count;
+
+            const container = document.getElementById('cart-items');
+            if (cart.length === 0) {
+                container.innerHTML = `<div class="text-center py-12 text-cream/50 text-sm"><i class="fa-solid fa-bag-shopping text-3xl text-brass-400/40 mb-3 block"></i>Tu cesta está vacía.</div>`;
+            } else {
+                container.innerHTML = cart.map(item => `
+                    <div class="flex items-center gap-3 bg-carbon border border-brass-400/20 rounded-2xl p-3">
+                        <img src="${item.image}" class="w-14 h-14 rounded-xl object-cover shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-semibold text-cream truncate">${item.name}</p>
+                            <p class="text-xs font-bold text-brass-300">${formatPrice(item.price)}</p>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="changeQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-mahogany text-cream text-xs font-bold">−</button>
+                            <span class="w-5 text-center text-xs font-bold">${item.qty}</span>
+                            <button onclick="changeQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-mahogany text-cream text-xs font-bold">+</button>
+                        </div>
+                    </div>`).join('');
+            }
+
+            const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+            document.getElementById('cart-subtotal').textContent = formatPrice(total);
+            document.getElementById('cart-total').textContent = formatPrice(total);
+        }
+
+        function openCart() { updateCartUI(); document.getElementById('cart-overlay').classList.remove('hidden'); }
+        function closeCart() { document.getElementById('cart-overlay').classList.add('hidden'); }
+
+        function payWithPayPal() {
+            if (cart.length === 0) { toast('Tu cesta está vacía', true); return; }
+            const total = cart.reduce((s, i) => s + i.price * i.qty, 0).toFixed(2);
+            const target = (store.settings.paypal || 'puroscorp').trim();
+            if (target.includes('@')) {
+                const url = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=${encodeURIComponent(target)}&item_name=${encodeURIComponent('Pedido Puroscorp')}&amount=${total}&currency_code=EUR`;
+                window.open(url, '_blank');
+            } else {
+                window.open(`https://www.paypal.me/${encodeURIComponent(target)}/${total}EUR`, '_blank');
+            }
+        }
+
+        // =====================================================
+        // PANEL DE ADMINISTRACIÓN (PIN: 1234)
+        // =====================================================
+        function openAdminAuth() {
+            document.getElementById('pin-input').value = '';
+            document.getElementById('pin-modal').classList.remove('hidden');
+        }
+
+        function verifyAdminPin() {
+            if (document.getElementById('pin-input').value.trim() === store.settings.pin) {
+                closeModal('pin-modal');
+                openAdminPanel();
+            } else {
+                toast('PIN incorrecto', true);
+            }
+        }
+
+        function openAdminPanel() {
+            switchAdminTab('products');
+            renderAdminProducts();
+            renderAdminCategories();
+            loadSettingsForm();
+            document.getElementById('admin-modal').classList.remove('hidden');
+        }
+
+        function switchAdminTab(tab) {
+            ['products', 'categories', 'settings'].forEach(t => {
+                document.getElementById('admin-tab-' + t).classList.toggle('hidden', t !== tab);
+                const btn = document.getElementById('tab-btn-' + t);
+                btn.className = t === tab
+                    ? 'flex-1 py-2.5 text-xs sm:text-sm font-bold rounded-t-xl border-b-2 border-brass-400 text-brass-300 bg-mahogany'
+                    : 'flex-1 py-2.5 text-xs sm:text-sm font-medium rounded-t-xl border-b-2 border-transparent text-cream/65 hover:text-cream';
+            });
+        }
+
+        function compressImage(file, maxW, callback) {
+            const reader = new FileReader();
+            reader.onload = e => {
+                const img = new Image();
+                img.onload = () => {
+                    const c = document.createElement('canvas');
+                    let w = img.width, h = img.height;
+                    if (w > maxW) { h *= maxW / w; w = maxW; }
+                    c.width = w; c.height = h;
+                    c.getContext('2d').drawImage(img, 0, 0, w, h);
+                    callback(c.toDataURL('image/jpeg', 0.8));
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Productos Admin
+        function renderAdminProducts() {
+            document.getElementById('admin-products-list').innerHTML = store.products.map(p => `
+                <div class="flex items-center gap-3 bg-carbon border border-brass-400/20 rounded-2xl p-2.5">
+                    <img src="${p.image}" class="w-12 h-12 rounded-xl object-cover shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-semibold text-cream truncate">${p.name}</p>
+                        <p class="text-xs text-brass-300">${formatPrice(p.price)} · ${p.category}</p>
+                    </div>
+                    <button onclick="openProductForm('${p.id}')" class="p-2 text-brass-300"><i class="fa-solid fa-pen"></i></button>
+                    <button onclick="deleteProduct('${p.id}')" class="p-2 text-rose-400"><i class="fa-solid fa-trash"></i></button>
+                </div>`).join('');
+        }
+
+        function openProductForm(id = null) {
+            const form = document.getElementById('product-form');
+            form.classList.remove('hidden');
+            document.getElementById('prod-category').innerHTML = store.categories.map(c => `<option value="${c}">${c}</option>`).join('');
+            tempProdImage = '';
+            if (id) {
+                const p = store.products.find(x => x.id === id);
+                document.getElementById('prod-form-title').textContent = 'Editar producto';
+                document.getElementById('prod-id').value = p.id;
+                document.getElementById('prod-name').value = p.name;
+                document.getElementById('prod-price').value = p.price;
+                document.getElementById('prod-category').value = p.category;
+                document.getElementById('prod-desc').value = p.desc || '';
+                document.getElementById('prod-preview').src = p.image;
+                tempProdImage = p.image;
+            } else {
+                form.reset();
+                document.getElementById('prod-form-title').textContent = 'Nuevo producto';
+                document.getElementById('prod-id').value = '';
+                document.getElementById('prod-preview').src = 'https://placehold.co/150x150/1c1917/c9a25e?text=Foto';
+            }
+        }
+
+        function cancelProductForm() { document.getElementById('product-form').classList.add('hidden'); }
+
+        function handleProductPhoto(e) {
+            const f = e.target.files[0];
+            if (!f) return;
+            compressImage(f, 550, dataUrl => {
+                tempProdImage = dataUrl;
+                document.getElementById('prod-preview').src = dataUrl;
+            });
+        }
+
+        function saveProduct(e) {
+            e.preventDefault();
+            const id = document.getElementById('prod-id').value;
+            const obj = {
+                id: id || 'p_' + Date.now(),
+                name: document.getElementById('prod-name').value.trim(),
+                price: parseFloat(document.getElementById('prod-price').value),
+                category: document.getElementById('prod-category').value,
+                desc: document.getElementById('prod-desc').value.trim(),
+                image: tempProdImage || 'https://placehold.co/300x300/1c1917/c9a25e?text=Puroscorp'
+            };
+            if (id) {
+                const i = store.products.findIndex(x => x.id === id);
+                if (i !== -1) store.products[i] = obj;
+            } else {
+                store.products.unshift(obj);
+            }
+            saveStore();
+            cancelProductForm();
+            renderAdminProducts();
+            renderHome();
+            renderCatalog();
+            toast('Producto guardado');
+        }
+
+        function deleteProduct(id) {
+            store.products = store.products.filter(x => x.id !== id);
+            cart = cart.filter(x => x.id !== id);
+            saveStore();
+            renderAdminProducts();
+            renderHome();
+            renderCatalog();
+            updateCartUI();
+            toast('Producto eliminado');
+        }
+
+        // Categorías Admin
+        function renderAdminCategories() {
+            document.getElementById('admin-categories-list').innerHTML = store.categories.map((c, i) => `
+                <div class="flex items-center justify-between gap-2 bg-carbon border border-brass-400/20 rounded-xl px-3 py-2.5">
+                    <span class="text-sm text-cream font-medium">${c}</span>
+                    <div class="flex gap-1">
+                        <button onclick="deleteCategory(${i})" class="p-1.5 text-rose-400 text-xs"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>`).join('');
+        }
+
+        function addCategory() {
+            const inp = document.getElementById('new-cat-name');
+            const name = inp.value.trim();
+            if (!name || store.categories.includes(name)) return;
+            store.categories.push(name);
+            inp.value = '';
+            saveStore();
+            renderAdminCategories();
+            renderHome();
+            renderDrawerSubmenu();
+            toast('Categoría añadida');
+        }
+
+        function deleteCategory(i) {
+            if (store.categories.length <= 1) { toast('Debe quedar al menos 1 categoría', true); return; }
+            const rem = store.categories.splice(i, 1)[0];
+            if (selectedCategory === rem) selectedCategory = 'Todos';
+            saveStore();
+            renderAdminCategories();
+            renderHome();
+            renderDrawerSubmenu();
+            renderCatalog();
+            toast('Categoría eliminada');
+        }
+
+        // Ajustes Admin
+        function loadSettingsForm() {
+            tempLogoImage = '';
+            document.getElementById('set-logo-preview').src = store.settings.logo || '37891.jpg';
+            document.getElementById('set-paypal').value = store.settings.paypal || '';
+            document.getElementById('set-ig').value = store.settings.instagram || '';
+            document.getElementById('set-tt').value = store.settings.tiktok || '';
+            document.getElementById('set-email').value = store.settings.email || '';
+            document.getElementById('set-wa').value = store.settings.whatsapp || '';
+            document.getElementById('set-pin').value = store.settings.pin || '1234';
+        }
+
+        function handleLogoUpload(e) {
+            const f = e.target.files[0];
+            if (!f) return;
+            compressImage(f, 350, dataUrl => {
+                tempLogoImage = dataUrl;
+                document.getElementById('set-logo-preview').src = dataUrl;
+            });
+        }
+
+        function restoreDefaultLogo() {
+            tempLogoImage = '';
+            store.settings.logo = '37891.jpg';
+            document.getElementById('set-logo-preview').src = '37891.jpg';
+            toast('Logo restaurado a 37891.jpg');
+        }
+
+        function saveSettings(e) {
+            e.preventDefault();
+            if (tempLogoImage) store.settings.logo = tempLogoImage;
+            store.settings.paypal = document.getElementById('set-paypal').value.trim();
+            store.settings.instagram = document.getElementById('set-ig').value.trim();
+            store.settings.tiktok = document.getElementById('set-tt').value.trim();
+            store.settings.email = document.getElementById('set-email').value.trim();
+            store.settings.whatsapp = document.getElementById('set-wa').value.trim();
+            store.settings.pin = document.getElementById('set-pin').value.trim() || '1234';
+            saveStore();
+            applyBrandData();
+            toast('Ajustes guardados');
+        }
+
+        function exportBackup() {
+            const blob = new Blob([JSON.stringify(store, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `puroscorp-backup-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            toast('Copia exportada');
+        }
+
+        function importBackup(e) {
+            const f = e.target.files[0];
+            if (!f) return;
+            const r = new FileReader();
+            r.onload = ev => {
+                try {
+                    const data = JSON.parse(ev.target.result);
+                    if (data.settings && Array.isArray(data.products) && Array.isArray(data.categories)) {
+                        store = data;
+                        saveStore();
+                        init();
+                        loadSettingsForm();
+                        renderAdminProducts();
+                        renderAdminCategories();
+                        toast('Copia restaurada');
+                    } else toast('Archivo inválido', true);
+                } catch { toast('Error al leer JSON', true); }
+            };
+            r.readAsText(f);
+        }
+
+        function init() {
+            checkAgeGate();
+            applyBrandData();
+            renderHome();
+            renderCatalog();
+            updateCartUI();
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>
